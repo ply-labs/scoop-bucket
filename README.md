@@ -1,8 +1,8 @@
 # PlyFS Scoop Bucket
 
-Official Scoop bucket for [**plyfs**](https://github.com/plyfs/plyfs) (pure-MIT Windows edition).
+Official Scoop bucket for [**plyfs**](https://github.com/ply-labs/plyfs) (pure-MIT Windows edition).
 
 ```powershell
-scoop bucket add plyfs https://github.com/plyfs/scoop-bucket
+scoop bucket add plyfs https://github.com/ply-labs/scoop-bucket
 scoop install plyfs
 ```

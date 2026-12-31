@@ -1,11 +1,11 @@
 {
   "version": "0.7.0",
   "description": "Portable VFS abstraction, 25+ read-only/writable filesystem, container & SFTP backends, CowGit CoW Git sandboxes & Windows ProjFS / Dokany / Linux FUSE3 CLI (pure MIT).",
-  "homepage": "https://github.com/plyfs/plyfs",
+  "homepage": "https://github.com/ply-labs/plyfs",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/plyfs/plyfs/releases/download/v0.7.0/plyfs-windows-x64-mit-0.7.0.zip",
+      "url": "https://github.com/ply-labs/plyfs/releases/download/v0.7.0/plyfs-windows-x64-mit-0.7.0.zip",
       "hash": "20db3727fe4769782e4f49f5a0b53c42262e857e30900a161ae868d4bf03fc6a"
     }
   },
@@ -22,7 +22,7 @@
   "autoupdate": {
     "architecture": {
       "64bit": {
-        "url": "https://github.com/plyfs/plyfs/releases/download/v$version/plyfs-windows-x64-mit-$version.zip",
+        "url": "https://github.com/ply-labs/plyfs/releases/download/v$version/plyfs-windows-x64-mit-$version.zip",
         "hash": {
           "url": "$url.sha256"
         }

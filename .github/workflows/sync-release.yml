@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           TAG="$INPUT_TAG"
           if [ -z "$TAG" ]; then
-            TAG=$(gh release view -R plyfs/plyfs --json tagName --jq '.tagName // empty' 2>/dev/null || true)
+            TAG=$(gh release view -R ply-labs/plyfs --json tagName --jq '.tagName // empty' 2>/dev/null || true)
           fi
           if [ -z "$TAG" ]; then
             echo "No release found; exiting cleanly."
@@ -39,7 +39,7 @@ jobs:
           VER="${TAG#v}"
           ZIP_NAME="plyfs-windows-x64-mit-${VER}.zip"
           TMP=$(mktemp -d)
-          gh release download "$TAG" -R plyfs/plyfs -D "$TMP" -p "${ZIP_NAME}.sha256" || {
+          gh release download "$TAG" -R ply-labs/plyfs -D "$TMP" -p "${ZIP_NAME}.sha256" || {
             echo "${ZIP_NAME}.sha256 not yet published for $TAG; skipping."
             exit 0
           }
@@ -52,7 +52,7 @@ jobs:
           p = Path("bucket/plyfs.json")
           data = json.loads(p.read_text(encoding="utf-8"))
           data["version"] = ver
-          data["architecture"]["64bit"]["url"] = f"https://github.com/plyfs/plyfs/releases/download/v{ver}/plyfs-windows-x64-mit-{ver}.zip"
+          data["architecture"]["64bit"]["url"] = f"https://github.com/ply-labs/plyfs/releases/download/v{ver}/plyfs-windows-x64-mit-{ver}.zip"
           data["architecture"]["64bit"]["hash"] = sha
           bins = data.get("bin", [])
           if "bin/plyfs-env.exe" not in bins:
